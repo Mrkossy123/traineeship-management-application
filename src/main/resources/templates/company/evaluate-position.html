@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css" integrity="sha384-GJzZqFGwb1QTTN6wy59ffF1BuGJpLSa9DkKMp0DgiMDm4iYMj70gZWKYbI706tWS" crossorigin="anonymous">
+
+	<title>Evaluate Position</title>
+</head>
+
+
+<body>
+<nav class="container navbar navbar-expand-lg navbar-light" style="background-color: #e3f2fd;">
+  <a class="navbar-brand" href="/company/dashboard">
+    <img src="/sample.png" alt="Logo" width="80" height="40">
+  </a>
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="navbarSupportedContent">
+    <ul class="navbar-nav mr-auto">
+      <li class="nav-item">
+        <a class="nav-link" href="/company/profile">Profile</a>
+      </li>
+       <li class="nav-item">
+        <a class="nav-link" href="/company/listAvailablePositions">Traineeships (Available)</a>
+      </li>
+      <li class="nav-item active">
+        <a class="nav-link" href="/company/listAssignedPositions">Traineeships<span class="sr-only">(current)</span></a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="/logout">Logout</a>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+
+<section class="p-3 p-md-4 p-xl-5">
+  <div class="container">
+    <div class="card border-light-subtle shadow-sm">
+      <div class="row g-0">
+        <div class="col-12 col-md-8">
+          <div class="card-body p-3 p-md-4 p-xl-5">
+            <div class="row">
+              <div class="col-12">
+                <div class="mb-5">
+                  <h3>Evaluate Position</h3>
+                </div>
+              </div>
+            </div>
+            <form th:action="@{/company/saveEvaluation(positionId=${positionId})}" th:object="${evaluation}" method="POST" >
+              <div class="row gy-3 gy-md-4 overflow-hidden">
+                <div class="col-12">
+                  <input type="hidden"  class="form-control" th:field="*{id}" required>
+                </div>
+                <div class="col-12">
+                  <label for="motivation" class="form-label">Motivation <span class="text-danger">*</span></label>
+                  <div>
+			        <label><input type="radio" th:field="*{motivation}" value="1" required> 1 - Bad</label>
+			        <label><input type="radio" th:field="*{motivation}" value="2"> 2 - Poor</label>
+			        <label><input type="radio" th:field="*{motivation}" value="3"> 3 - Average</label>
+			        <label><input type="radio" th:field="*{motivation}" value="4"> 4 - Good</label>
+			        <label><input type="radio" th:field="*{motivation}" value="5"> 5 - Perfect</label>
+			      </div>
+                </div>
+                <br/>
+                <br/>
+                <br/>
+                <br/>
+                <div class="col-12">
+                  <label for="efficiency" class="form-label">Efficiency <span class="text-danger">*</span></label>
+                  <div>
+			        <label><input type="radio" th:field="*{efficiency}" value="1" required> 1 - Bad</label>
+			        <label><input type="radio" th:field="*{efficiency}" value="2"> 2 - Poor</label>
+			        <label><input type="radio" th:field="*{efficiency}" value="3"> 3 - Average</label>
+			        <label><input type="radio" th:field="*{efficiency}" value="4"> 4 - Good</label>
+			        <label><input type="radio" th:field="*{efficiency}" value="5"> 5 - Perfect</label>
+			      </div>
+                </div>
+                <br/>
+                <br/>
+                <br/>
+                <br/>
+                <div class="col-12">
+                  <label for="effectiveness" class="form-label">Effectiveness <span class="text-danger">*</span></label>
+                  <div>
+			        <label><input type="radio" th:field="*{effectiveness}" value="1" required> 1 - Bad</label>
+			        <label><input type="radio" th:field="*{effectiveness}" value="2"> 2 - Poor</label>
+			        <label><input type="radio" th:field="*{effectiveness}" value="3"> 3 - Average</label>
+			        <label><input type="radio" th:field="*{effectiveness}" value="4"> 4 - Good</label>
+			        <label><input type="radio" th:field="*{effectiveness}" value="5"> 5 - Perfect</label>
+			      </div>
+                </div>
+                <br/>
+                <br/>
+                <br/>
+                <br/>
+                <div class="col-12">
+                  <div class="d-grid">
+                    <button class="btn bsb-btn-xl btn-primary" type="submit">Save</button>
+                  </div>
+                </div>
+              </div>
+            </form>
+            <div class="row">
+              <div class="col-12">
+                <hr class="mt-5 mb-4 border-secondary-subtle">
+                <div class="d-flex gap-2 gap-md-4 flex-column flex-md-row justify-content-md-end">
+                  <a href="/company/listAssignedPositions" class="link-secondary text-decoration-none">Back</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>

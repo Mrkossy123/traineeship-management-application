@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css" integrity="sha384-GJzZqFGwb1QTTN6wy59ffF1BuGJpLSa9DkKMp0DgiMDm4iYMj70gZWKYbI706tWS" crossorigin="anonymous">
+
+	<title>Student Dashboard</title>
+</head>
+
+
+<body>
+<div class="container">
+<nav class="navbar navbar-expand-lg navbar-light" style="background-color: #e3f2fd;">
+  <a class="navbar-brand" href="/student/dashboard">
+    <img src="/sample.png" alt="Logo" width="80" height="40">
+  </a>
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="navbarSupportedContent">
+    <ul class="navbar-nav mr-auto">
+      <li class="nav-item">
+        <a class="nav-link" href="/student/profile">Profile</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="/student/fillLogbook">Logbook</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="/logout">Logout</a>
+      </li>
+    </ul>
+  </div>
+</nav>
+<br>
+<div class="container">
+  <div class="row">
+    <div class="col-md-3">
+      <div class="list-group">
+        <button type="button" class="list-group-item list-group-item-action active">
+          Steps:
+        </button>
+        <button type="button" class="list-group-item list-group-item-action">1. Fill your profile</button>
+        <button type="button" class="list-group-item list-group-item-action">2. Apply to traineeship</button>
+        <button type="button" class="list-group-item list-group-item-action">3. Fill your logbook at the end of the traineeship</button>
+      </div>
+    </div>
+</div>
+</div>
+</div>
+</body>
+</html>

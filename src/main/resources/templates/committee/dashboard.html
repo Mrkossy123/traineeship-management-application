@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css" integrity="sha384-GJzZqFGwb1QTTN6wy59ffF1BuGJpLSa9DkKMp0DgiMDm4iYMj70gZWKYbI706tWS" crossorigin="anonymous">
+
+	<title>Committee Dashboard</title>
+</head>
+
+
+<body>
+<div class="container">
+<nav class="navbar navbar-expand-lg navbar-light" style="background-color: #e3f2fd;">
+  <a class="navbar-brand" href="#">
+    <img src="/sample.png" alt="Logo" width="80" height="40">
+  </a>
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="navbarSupportedContent">
+    <ul class="navbar-nav mr-auto">
+      <li class="nav-item">
+        <a class="nav-link" href="/committee/listTraineeshipApplications">Appicants</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="/committee/listAssignedTraineeships">Assigned traineeships</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="/logout">Logout</a>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<br>
+<div class="container">
+  <div class="row">
+    <div class="col-md-3">
+      <div class="list-group">
+        <button type="button" class="list-group-item list-group-item-action active">
+          Jobs:
+        </button>
+        <button type="button" class="list-group-item list-group-item-action">1. View applicants</button>
+        <button type="button" class="list-group-item list-group-item-action">2. Assign traineeship position</button>
+        <button type="button" class="list-group-item list-group-item-action">3. Assign supervising professor</button>
+        <button type="button" class="list-group-item list-group-item-action">4. Evaluate traineeship position</button>
+      </div>
+    </div>
+</div>
+</div>
+</div>
+</body>
+</html>

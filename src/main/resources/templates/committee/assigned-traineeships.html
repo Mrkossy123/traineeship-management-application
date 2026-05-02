@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css" integrity="sha384-GJzZqFGwb1QTTN6wy59ffF1BuGJpLSa9DkKMp0DgiMDm4iYMj70gZWKYbI706tWS" crossorigin="anonymous">
+
+	<title>Assign traineeships</title>
+</head>
+
+
+<body>
+<div class="container">
+<nav class="navbar navbar-expand-lg navbar-light" style="background-color: #e3f2fd;">
+  <a class="navbar-brand" href="/committee/dashboard">
+    <img src="/sample.png" alt="Logo" width="80" height="40">
+  </a>
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="navbarSupportedContent">
+    <ul class="navbar-nav mr-auto">
+      <li class="nav-item">
+        <a class="nav-link" href="/committee/listTraineeshipApplications">Appicants</a>
+      </li>
+	  <li class="nav-item active">
+        <a class="nav-link" href="/committee/listAssignedTraineeships">Assigned traineeships<span class="sr-only">(current)</span></a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="/logout">Logout</a>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+
+<section class="p-3 p-md-4 p-xl-5">
+  <div class="container">
+    <div class="card border-light-subtle shadow-sm">
+      <div class="row g-0">
+        <div class="col-12 col-md-12">
+          <div class="card-body p-3 p-md-4 p-xl-5">
+            <div class="row">
+              <div class="col-12">
+                <div class="mb-5">
+                  <h3>Assign traineeships</h3>
+                </div>
+              </div>
+            </div>
+			<table class="table table-bordered table-striped">
+				<thead class="thead-dark">
+					<tr>
+						<th>Title</th>
+						<th>Description</th>
+						<th>Period</th>
+						<th>Company</th>
+						<th>Student</th>
+						<th>Supervisor</th>
+						<th>Action</th>
+					</tr>
+				</thead>
+		
+				<tbody>
+					<tr th:each="traineeshipApplication : ${traineeshipApplications}">
+					
+						<td th:text="${traineeshipApplication.title}" />	
+						<td th:text="${traineeshipApplication.description}" />	
+						<td th:text="|${traineeshipApplication.fromDate} - ${traineeshipApplication.toDate}|" />
+						<td th:text="${traineeshipApplication.company.companyName}" />	
+						<td th:text="${traineeshipApplication.student?.studentName}" />	
+						<td th:text="${traineeshipApplication.supervisor?.professorName}" />	
+						<td>
+							<a th:if="${traineeshipApplication.supervisor == null}"
+							   th:href="@{/committee/assignSupervisor(positionId=${traineeshipApplication.id}, strategy=interests_professor)}"
+							   class="btn btn-primary btn-sm">
+								Interests
+							</a>
+							<div th:if="${traineeshipApplication.supervisor == null}">
+								<br>
+							</div>
+							<a th:if="${traineeshipApplication.supervisor == null}"
+							   th:href="@{/committee/assignSupervisor(positionId=${traineeshipApplication.id}, strategy=load)}"
+							   class="btn btn-primary btn-sm">
+								Load
+							</a>
+							<a th:if="${traineeshipApplication.supervisor != null && traineeshipApplication.isClosed == false}"
+							   th:href="@{/committee/showEvaluations(positionId=${traineeshipApplication.id})}"
+							   class="btn btn-success btn-sm">
+								Evaluate
+							</a>
+							<button th:if="${traineeshipApplication.isClosed == true && traineeshipApplication.passFailGrade== true}" disabled type="button" class="btn btn-success btn-sm">Passed</button>
+							<button th:if="${traineeshipApplication.isClosed == true && traineeshipApplication.passFailGrade== false}" disabled type="button" class="btn btn-danger btn-sm">Failed</button>
+						</td>
+					</tr>
+				</tbody>		
+			</table>
+			<br>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+</body>
+</html>
